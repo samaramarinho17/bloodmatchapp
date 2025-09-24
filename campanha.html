@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campanhas - BloodMatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <button class="back-btn" onclick="history.back()">←</button>
+            <h1>Campanhas</h1>
+            <div class="notifications">🔔</div>
+        </header>
+
+        <section class="campanhas-section">
+            <div class="campanha-card">
+                <div class="campanha-header">
+                    <h3>🎯 Missão 5.000 Vidas</h3>
+                    <span class="badge">Ativa</span>
+                </div>
+                <p>Meta mensal para salvar vidas. Participe!</p>
+                <div class="progresso">
+                    <div class="barra" style="width: 65%"></div>
+                </div>
+                <div class="stats">
+                    <span>3.250/5.000 doações</span>
+                    <span>65%</span>
+                </div>
+                <button class="secondary-btn" onclick="participarCampanha()">
+                    Participar
+                </button>
+            </div>
+
+            <div class="campanha-card">
+                <div class="campanha-header">
+                    <h3>👥 Doe e Convida</h3>
+                    <span class="badge">Social</span>
+                </div>
+                <p>Convide amigos e ganhe pontos!</p>
+                <button class="secondary-btn" onclick="gerarConvite()">
+                    Gerar Link
+                </button>
+            </div>
+
+            <div class="campanha-card">
+                <div class="campanha-header">
+                    <h3>🏆 Desafio do Bem</h3>
+                    <span class="badge">Ranking</span>
+                </div>
+                <p>Suba no ranking e ganhe reconhecimento!</p>
+                <button class="secondary-btn" onclick="verRanking()">
+                    Ver Ranking
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn" onclick="window.location.href='index.html'">🏠</button>
+        <button class="nav-btn" onclick="window.location.href='doacao.html'">💉</button>
+        <button class="nav-btn active" onclick="window.location.href='campanhas.html'">🎯</button>
+        <button class="nav-btn" onclick="window.location.href='perfil.html'">👤</button>
+    </nav>
+
+    <script>
+    function participarCampanha() {
+        alert('🎉 Você entrou na campanha! Acompanhe seu progresso.');
+    }
+
+    function gerarConvite() {
+        const link = 'https://bloodmatch.com/convite/' + Math.random().toString(36).substr(2, 8);
+        alert(`🔗 Seu link: ${link}\nCompartilhe com amigos!`);
+    }
+
+    function verRanking() {
+        alert('📊 Abrindo ranking...');
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lily - BloodMatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <button class="back-btn" onclick="history.back()">←</button>
+            <h1>Lily Assistente</h1>
+            <div class="notifications">🔔</div>
+        </header>
+
+        <section class="chat-section">
+            <div class="chat-messages" id="chat">
+                <div class="message lily">
+                    👋 Olá! Sou a Lily, sua assistente para doação de sangue. Como posso ajudar?
+                </div>
+            </div>
+
+            <div class="quick-questions">
+                <button class="question-btn" onclick="fazerPergunta('Quais os requisitos para doar?')">
+                    📋 Requisitos
+                </button>
+                <button class="question-btn" onclick="fazerPergunta('Onde posso doar?')">
+                    🏥 Locais
+                </button>
+                <button class="question-btn" onclick="fazerPergunta('Qual o intervalo entre doações?')">
+                    ⏱️ Intervalo
+                </button>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="pergunta" placeholder="Digite sua pergunta...">
+                <button onclick="enviarPergunta()">➤</button>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn" onclick="window.location.href='index.html'">🏠</button>
+        <button class="nav-btn" onclick="window.location.href='doacao.html'">💉</button>
+        <button class="nav-btn" onclick="window.location.href='campanhas.html'">🎯</button>
+        <button class="nav-btn active" onclick="window.location.href='lily.html'">🤖</button>
+    </nav>
+
+    <script>
+    function fazerPergunta(pergunta) {
+        const chat = document.getElementById('chat');
+        
+        // Adiciona pergunta do usuário
+        const userMsg = document.createElement('div');
+        userMsg.className = 'message user';
+        userMsg.textContent = pergunta;
+        chat.appendChild(userMsg);
+
+        // Resposta da Lily
+        setTimeout(() => {
+            const lilyMsg = document.createElement('div');
+            lilyMsg.className = 'message lily';
+            lilyMsg.textContent = getResposta(pergunta);
+            chat.appendChild(lilyMsg);
+            chat.scrollTop = chat.scrollHeight;
+        }, 1000);
+    }
+
+    function getResposta(pergunta) {
+        const respostas = {
+            'requisitos': '📋 Precisa ter: 50kg+, 16-69 anos, documento com foto e boa saúde!',
+            'locais': '🏥 Temos hemocentros em Recife, Caruaru e Rio. Veja no mapa!',
+            'intervalo': '⏱️ Homens: 60 dias (4x/ano). Mulheres: 90 dias (3x/ano).',
+            'default': '💖 Posso ajudar com locais, requisitos ou agendamentos. O que precisa?'
+        };
+
+        if (pergunta.includes('requisito')) return respostas.requisitos;
+        if (pergunta.includes('onde') || pergunta.includes('local')) return respostas.locais;
+        if (pergunta.includes('intervalo') || pergunta.includes('tempo')) return respostas.intervalo;
+        return respostas.default;
+    }
+
+    function enviarPergunta() {
+        const input = document.getElementById('pergunta');
+        if (input.value.trim()) {
+            fazerPergunta(input.value);
+            input.value = '';
+        }
+    }
+    </script>
+</body>
+</html>

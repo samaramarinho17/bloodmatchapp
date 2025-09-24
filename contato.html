@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="mobile-app">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Contato - BloodMatch IA</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#b0143a">
+    <link rel="icon" href="../Logo atualizada.png">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; font-family: 'Plus Jakarta Sans', sans-serif; background: #f7f6f4; }
+    
+    .app-container { height: 100vh; display: flex; flex-direction: column; }
+    
+    .app-header { background: #b0143a; color: white; padding: 12px 16px; }
+    .header-content { display: flex; align-items: center; gap: 12px; }
+    .back-btn { background: none; border: none; color: white; font-size: 20px; }
+    .app-title { font-weight: 800; font-size: 18px; }
+    
+    .app-main { flex: 1; overflow-y: auto; padding: 16px; }
+    
+    .contact-card { background: white; padding: 16px; border-radius: 16px; margin-bottom: 12px; }
+    .contact-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f0f0f0; }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon { width: 40px; height: 40px; border-radius: 10px; background: #b0143a; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+    .contact-info { flex: 1; }
+    .contact-title { font-weight: 700; color: #333; margin-bottom: 2px; }
+    .contact-detail { color: #666; font-size: 13px; }
+    
+    .btn-whatsapp { background: #25D366; color: white; padding: 12px; border: none; border-radius: 8px; width: 100%; font-weight: 700; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    
+    .bottom-nav { background: white; border-top: 1px solid #e0e0e0; padding: 8px 0; }
+    .nav-items { display: flex; justify-content: space-around; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; padding: 6px 12px; }
+    .nav-item.active { color: #b0143a; }
+    .nav-icon { font-size: 20px; }
+    .nav-label { font-size: 10px; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <button class="back-btn" onclick="history.back()">←</button>
+                <h1 class="app-title">Contato</h1>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="contact-card">
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-info">
+                        <div class="contact-title">Email</div>
+                        <div class="contact-detail">contato@bloodmatch.com</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-info">
+                        <div class="contact-title">Telefone</div>
+                        <div class="contact-detail">(81) 9 8111-2424</div>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">🌐</div>
+                    <div class="contact-info">
+                        <div class="contact-title">Site</div>
+                        <div class="contact-detail">www.bloodmatch.com</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-whatsapp" onclick="openWhatsApp()">
+                <span>💬</span> Falar no WhatsApp
+            </button>
+
+            <div class="contact-card" style="margin-top: 16px;">
+                <h3 style="color: #b0143a; margin-bottom: 12px;">💌 Envie uma mensagem</h3>
+                <input type="text" placeholder="Seu nome" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px;">
+                <input type="email" placeholder="Seu email" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 8px;">
+                <textarea placeholder="Sua mensagem" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; height: 80px; margin-bottom: 8px;"></textarea>
+                <button style="background: #b0143a; color: white; padding: 12px; border: none; border-radius: 8px; width: 100%;">Enviar Mensagem</button>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-items">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Início</span>
+                </a>
+                <a href="doacao.html" class="nav-item">
+                    <span class="nav-icon">💉</span>
+                    <span class="nav-label">Doar</span>
+                </a>
+                <a href="campanhas.html" class="nav-item">
+                    <span class="nav-icon">🎯</span>
+                    <span class="nav-label">Campanhas</span>
+                </a>
+                <a href="contato.html" class="nav-item active">
+                    <span class="nav-icon">📞</span>
+                    <span class="nav-label">Contato</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+    function openWhatsApp() {
+        const message = encodeURIComponent('Olá! Vim pelo app BloodMatch e gostaria de mais informações.');
+        window.open(`https://wa.me/5581981112424?text=${message}`, '_blank');
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+    </script>
+</body>
+</html>

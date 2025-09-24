@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - BloodMatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <button class="back-btn" onclick="history.back()">←</button>
+            <h1>Meu Perfil</h1>
+            <div class="notifications">🔔</div>
+        </header>
+
+        <section class="perfil-section">
+            <div class="perfil-card">
+                <img src="../Logo atualizada.png" alt="Avatar" class="avatar">
+                <h2>Doador BloodMatch</h2>
+                <p>📧 usuario@email.com</p>
+                <p>🩸 Tipo sanguíneo: O+</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="number">12</span>
+                    <span class="label">Doações</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">47</span>
+                    <span class="label">Vidas Salvas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">5</span>
+                    <span class="label">Conquistas</span>
+                </div>
+            </div>
+
+            <div class="menu-perfil">
+                <button class="menu-btn">📊 Meu Histórico</button>
+                <button class="menu-btn">🎖️ Minhas Conquistas</button>
+                <button class="menu-btn">⚙️ Configurações</button>
+                <button class="menu-btn">❓ Ajuda</button>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn" onclick="window.location.href='index.html'">🏠</button>
+        <button class="nav-btn" onclick="window.location.href='doacao.html'">💉</button>
+        <button class="nav-btn" onclick="window.location.href='campanhas.html'">🎯</button>
+        <button class="nav-btn active" onclick="window.location.href='perfil.html'">👤</button>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doar - BloodMatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <button class="back-btn" onclick="history.back()">←</button>
+            <h1>Fazer Doação</h1>
+            <div class="notifications">🔔</div>
+        </header>
+
+        <section class="form-section">
+            <div class="form-card">
+                <h3>📋 Seus Dados</h3>
+                <input type="text" placeholder="Nome completo" class="form-input">
+                <input type="email" placeholder="Email" class="form-input">
+                <input type="tel" placeholder="Telefone" class="form-input">
+            </div>
+
+            <div class="form-card">
+                <h3>🩸 Tipo Sanguíneo</h3>
+                <select class="form-input">
+                    <option>Selecione seu tipo</option>
+                    <option>O+</option><option>O-</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                </select>
+            </div>
+
+            <div class="form-card">
+                <h3>🏥 Local de Doação</h3>
+                <select class="form-input">
+                    <option>Selecione o hemocentro</option>
+                    <option>Hemope Recife</option>
+                    <option>Hemocentro Caruaru</option>
+                    <option>Hospital Português</option>
+                </select>
+            </div>
+
+            <button class="primary-btn" onclick="agendarDoacao()">
+                ✅ Agendar Doação
+            </button>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <button class="nav-btn" onclick="window.location.href='index.html'">🏠</button>
+        <button class="nav-btn active" onclick="window.location.href='doacao.html'">💉</button>
+        <button class="nav-btn" onclick="window.location.href='campanhas.html'">🎯</button>
+        <button class="nav-btn" onclick="window.location.href='perfil.html'">👤</button>
+    </nav>
+
+    <script>
+    function agendarDoacao() {
+        alert('🎉 Doação agendada com sucesso! Você receberá um lembrete.');
+        window.location.href = 'index.html';
+    }
+    </script>
+</body>
+</html>

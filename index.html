@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodMatch - App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#b0143a">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="user-info">
+                <img src="../Logo atualizada.png" alt="BloodMatch" class="logo">
+                <div>
+                    <h1>BloodMatch</h1>
+                    <span>Olá, Doador!</span>
+                </div>
+            </div>
+            <div class="notifications">🔔</div>
+        </header>
+
+        <!-- Stats -->
+        <section class="stats">
+            <div class="stat-card">
+                <span class="number">12</span>
+                <span class="label">Doações</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">47</span>
+                <span class="label">Vidas Salvas</span>
+            </div>
+            <div class="stat-card">
+                <span class="number">5</span>
+                <span class="label">Conquistas</span>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions">
+            <h2>O que você precisa?</h2>
+            <div class="action-grid">
+                <button class="action-btn" onclick="navigate('doar')">
+                    <span>💉</span>
+                    Doar Agora
+                </button>
+                <button class="action-btn" onclick="navigate('campanhas')">
+                    <span>🎯</span>
+                    Campanhas
+                </button>
+                <button class="action-btn" onclick="navigate('lily')">
+                    <span>🤖</span>
+                    Falar com Lily
+                </button>
+                <button class="action-btn" onclick="navigate('locais')">
+                    <span>🏥</span>
+                    Locais Próximos
+                </button>
+            </div>
+        </section>
+
+        <!-- Emergency Alert -->
+        <section class="emergency">
+            <div class="alert-card">
+                <span class="urgent">🚨 URGENTE</span>
+                <p>Precisamos de sangue O+ no Hemope Recife</p>
+                <button class="alert-btn">Ver Detalhes</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" onclick="showSection('home')">🏠</button>
+        <button class="nav-btn" onclick="showSection('doar')">💉</button>
+        <button class="nav-btn" onclick="showSection('campanhas')">🎯</button>
+        <button class="nav-btn" onclick="showSection('perfil')">👤</button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>

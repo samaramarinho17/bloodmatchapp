@@ -1,0 +1,404 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app {
+    padding: 20px;
+    padding-bottom: 80px;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+}
+
+.user-info h1 {
+    font-size: 24px;
+    color: #b0143a;
+    margin-bottom: 5px;
+}
+
+.user-info span {
+    color: #666;
+    font-size: 14px;
+}
+
+.notifications {
+    font-size: 24px;
+    padding: 10px;
+}
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.stat-card .number {
+    display: block;
+    font-size: 28px;
+    font-weight: bold;
+    color: #b0143a;
+}
+
+.stat-card .label {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Quick Actions */
+.quick-actions h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.action-btn {
+    background: white;
+    border: none;
+    padding: 20px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.action-btn span {
+    font-size: 24px;
+}
+
+/* Emergency */
+.emergency {
+    margin-bottom: 20px;
+}
+
+.alert-card {
+    background: linear-gradient(135deg, #b0143a, #e65a79);
+    color: white;
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.urgent {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.alert-card p {
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.alert-btn {
+    background: white;
+    color: #b0143a;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    padding: 10px;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.nav-btn.active {
+    background: #f8f9fa;
+    color: #b0143a;
+}
+
+/* ===== PÁGINA DOAÇÃO ===== */
+.form-section {
+    padding: 0 20px;
+}
+
+.form-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.form-card h3 {
+    margin-bottom: 15px;
+    color: #b0143a;
+}
+
+.form-input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.primary-btn {
+    background: #b0143a;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ===== PÁGINA CAMPANHAS ===== */
+.campanhas-section {
+    padding: 0 20px;
+}
+
+.campanha-card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.campanha-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.badge {
+    background: #e65a79;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.progresso {
+    background: #f0f0f0;
+    height: 8px;
+    border-radius: 10px;
+    margin: 10px 0;
+    overflow: hidden;
+}
+
+.barra {
+    background: #b0143a;
+    height: 100%;
+    border-radius: 10px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #666;
+    margin: 10px 0;
+}
+
+.secondary-btn {
+    background: #e65a79;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+/* ===== PÁGINA LILY ===== */
+.chat-section {
+    padding: 0 20px;
+    height: calc(100vh - 200px);
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    max-width: 80%;
+}
+
+.message.lily {
+    background: white;
+    align-self: flex-start;
+}
+
+.message.user {
+    background: #b0143a;
+    color: white;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.quick-questions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.question-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.chat-input button {
+    background: #b0143a;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 10px;
+}
+
+/* ===== PÁGINA PERFIL ===== */
+.perfil-section {
+    padding: 0 20px;
+}
+
+.perfil-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.menu-perfil {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 16px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    padding: 10px;
+}
